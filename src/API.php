@@ -256,7 +256,7 @@ class API
             throw new CurlException('No response returned from Patreon server');
         }
         $info = curl_getinfo($ch);
-        curl_close($ch);
+        unset($ch);
 
         // don't try to parse a 500-class error, as it's likely not JSON
         if ($info['http_code'] >= 500) {
